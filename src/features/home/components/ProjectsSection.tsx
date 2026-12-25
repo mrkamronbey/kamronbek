@@ -1,9 +1,8 @@
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Container } from "@/shared/components";
+import { Container, RouteSketch } from "@/shared/components";
 import { getProjects } from "@/features/projects/data/projects";
 import type { Locale } from "@/i18n/routing";
-import { RouteSketch } from "./RouteSketch";
 
 export function ProjectsSection() {
   const t = useTranslations("projects");

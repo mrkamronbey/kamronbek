@@ -23,8 +23,6 @@ export interface Social {
   label: string;
   value: string;
   href: string;
-  /** Tailwind classes for the icon chip (used on contact cards). */
-  color: string;
 }
 
 export const SOCIALS: Social[] = [
@@ -33,28 +31,24 @@ export const SOCIALS: Social[] = [
     label: "LinkedIn",
     value: "komronbek-sunnatov",
     href: "https://www.linkedin.com/in/komronbek-sunnatov-042922371/",
-    color: "text-[#0a66c2] bg-[#0a66c2]/10",
   },
   {
     platform: "github",
     label: "GitHub",
     value: "mrkamronbey",
     href: "https://github.com/mrkamronbey",
-    color: "text-content bg-content/10",
   },
   {
     platform: "telegram",
     label: "Telegram",
     value: "@sunnatoff_dev",
     href: "https://t.me/sunnatoff_dev",
-    color: "text-[#2aabee] bg-[#2aabee]/10",
   },
   {
     platform: "instagram",
     label: "Instagram",
     value: "sunnatoff.dev",
     href: "https://www.instagram.com/sunnatoff.dev/",
-    color: "text-[#e1306c] bg-[#e1306c]/10",
   },
 ];
 

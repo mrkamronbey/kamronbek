@@ -1,11 +1,13 @@
-import { ContactSection } from "@/shared/components";
-import { ProjectsHero } from "./components/ProjectsHero";
+import { useTranslations } from "next-intl";
+import { ContactSection, PageHeader } from "@/shared/components";
 import { ProjectsGrid } from "./components/ProjectsGrid";
 
 export function ProjectsModule() {
+  const t = useTranslations();
+
   return (
     <>
-      <ProjectsHero />
+      <PageHeader title={t("projects.title")} lead={t("projectsPage.lead")} />
       <ProjectsGrid />
       <ContactSection />
     </>

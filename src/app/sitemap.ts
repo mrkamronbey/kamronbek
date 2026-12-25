@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/shared/seo";
 import { projectSlugs } from "@/features/projects/data/projects";
-import { blogPosts } from "@/features/blog/data/blog";
+import { postSlugs } from "@/features/blog/data/blog";
 
 type Freq = "weekly" | "monthly";
 
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/blog", 0.7, "weekly"],
   ];
   const projects = projectSlugs.map((s) => [`/projects/${s}`, 0.6, "monthly"] as [string, number, Freq]);
-  const posts = blogPosts.map((p) => [`/blog/${p.slug}`, 0.5, "monthly"] as [string, number, Freq]);
+  const posts = postSlugs.map((s) => [`/blog/${s}`, 0.5, "monthly"] as [string, number, Freq]);
 
   return [...staticPages, ...projects, ...posts].map(([path, priority, freq]) =>
     entry(path, priority, freq)

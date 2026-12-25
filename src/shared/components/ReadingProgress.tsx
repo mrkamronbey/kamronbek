@@ -19,13 +19,10 @@ export function ReadingProgress() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[200] h-[3px] bg-line pointer-events-none">
+    <div className="fixed top-0 left-0 right-0 z-[200] h-[3px] pointer-events-none">
       <div
-        className="h-full transition-[width] duration-75"
-        style={{
-          width: `${progress}%`,
-          background: "linear-gradient(90deg, var(--color-accent), var(--color-accent2))",
-        }}
+        className="h-full bg-route"
+        style={{ width: `${progress}%` }}
       />
     </div>
   );

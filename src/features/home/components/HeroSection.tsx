@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Download, Mail } from "lucide-react";
-import { Container, SocialIcon } from "@/shared/components";
+import { Container, SignPanel, SocialIcon } from "@/shared/components";
 import { SOCIALS, PERSON, mailHref } from "@/shared/site";
 
 const iconLink =
@@ -14,12 +14,7 @@ export function HeroSection() {
   return (
     <section id="home" className="pt-28 lg:pt-32">
       <Container className="px-12 max-md:px-4">
-        <div className="on-sign relative rounded-[28px] bg-sign text-white">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-2.5 rounded-[20px] border-[3px] border-white"
-          />
-
+        <SignPanel>
           <div className="relative grid lg:min-h-[min(640px,calc(100svh-160px))] md:grid-cols-[1.25fr_1fr]">
             <div className="flex flex-col justify-center px-8 pt-12 pb-8 sm:px-12 md:py-16 lg:pl-16">
               <h1 className="text-[clamp(38px,6.2vw,88px)] font-semibold leading-[1.02] tracking-[-0.035em]">
@@ -84,7 +79,7 @@ export function HeroSection() {
               />
             </div>
           </div>
-        </div>
+        </SignPanel>
       </Container>
     </section>
   );

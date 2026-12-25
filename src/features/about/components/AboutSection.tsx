@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Container } from "@/shared/components";
+import { Link } from "@/i18n/navigation";
+import { Container, SignPanel } from "@/shared/components";
+import { PERSON } from "@/shared/site";
 
 const SKILLS = [
   { cat: "Frontend",  list: "React, Next.js, TypeScript, Vue.js" },
@@ -12,52 +14,51 @@ const SKILLS = [
 ];
 
 export function AboutSection() {
-  const t = useTranslations("about");
+  const t = useTranslations();
 
   return (
-    <section id="about" className="bg-canvas py-[100px] pt-32">
-      <Container className="px-12 max-md:px-6">
-        <p className="font-mono text-xs text-accent tracking-[2px] uppercase mb-3">{t("tag")}</p>
-        <h1 className="text-[clamp(28px,4vw,44px)] font-bold tracking-[-1px] leading-[1.1]">
-          {t("title")}
-        </h1>
+    <section id="about" className="pt-32 pb-24 max-md:pt-28 max-md:pb-16">
+      <Container className="grid items-start gap-x-16 gap-y-10 px-12 max-md:px-6 md:grid-cols-[1fr_1.4fr] max-lg:gap-x-10">
+        <SignPanel className="md:sticky md:top-28 max-md:order-2">
+          <Image
+            src="/myphoto.webp"
+            alt={PERSON.name}
+            width={1000}
+            height={1543}
+            sizes="(max-width: 768px) 80vw, 420px"
+            loading="eager"
+            className="relative mx-auto h-[min(560px,70svh)] w-auto max-w-full object-contain object-bottom px-4 pt-8"
+          />
+        </SignPanel>
 
-        <div className="grid grid-cols-2 max-md:grid-cols-1 gap-20 max-md:gap-10 items-center mt-16">
-          <div>
-            <div className="flex items-center gap-4 mb-6">
-              <Image
-                src="/myphoto.webp"
-                alt="Komronbek Sunnatov"
-                width={56}
-                height={56}
-                className="w-14 h-14 rounded-full object-cover object-top border-2 border-accent flex-shrink-0"
-              />
-              <div>
-                <p className="font-bold text-lg text-content">Komronbek Sunnatov</p>
-                <p className="text-[13px] text-muted font-mono">Frontend Engineer</p>
-              </div>
-            </div>
-
-            <p className="text-base text-muted leading-[1.85] mb-5">{t("bio1")}</p>
-            <p className="text-base text-muted leading-[1.85] mb-5">{t("bio2")}</p>
-            <p className="text-base text-muted leading-[1.85]">{t("bio3")}</p>
-
-            <div className="inline-flex items-center gap-1.5 text-[13px] text-success bg-success/[0.08] border border-success/20 px-3.5 py-1.5 rounded-full mt-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-success animate-blink" />
-              {t("available")}
-            </div>
+        <div className="max-md:contents">
+          <div className="max-md:order-1">
+            <h1 className="section-title">{t("meta.about_title")}</h1>
+            <p className="mt-6 max-w-[56ch] text-[clamp(18px,1.6vw,21px)] leading-[1.6]">{t("about.bio1")}</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            {SKILLS.map((s) => (
-              <div
-                key={s.cat}
-                className="bg-surface border border-line rounded-md p-4 transition-[border-color,transform] duration-200 hover:border-accent/30 hover:-translate-y-0.5"
-              >
-                <p className="font-mono text-[11px] text-accent2 uppercase tracking-[1.5px] mb-2">{s.cat}</p>
-                <p className="text-sm text-content leading-[1.7] font-medium">{s.list}</p>
-              </div>
-            ))}
+          <div className="max-md:order-3">
+            <div className="mt-5 max-w-[64ch] space-y-5 leading-[1.7] text-muted max-md:mt-0">
+              <p>{t("about.bio2")}</p>
+              <p>{t("about.bio3")}</p>
+              <p>{t("about.bio4")}</p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-1">
+              <Link href="/#experience" className="text-link">{t("about.experience")}</Link>
+              <a href="/cv.pdf" download className="text-link">{t("hero.cv")}</a>
+              <Link href="/#contact" className="text-link">{t("about.write")}</Link>
+            </div>
+
+            <h2 className="mt-14 text-[26px] font-semibold tracking-[-0.02em]">{t("about.skills")}</h2>
+            <dl className="mt-4 divide-y divide-line border-t border-line">
+              {SKILLS.map((s) => (
+                <div key={s.cat} className="grid grid-cols-[110px_1fr] gap-x-6 py-3.5 text-[15px] leading-[1.6]">
+                  <dt className="font-semibold">{s.cat}</dt>
+                  <dd className="text-muted">{s.list}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </Container>

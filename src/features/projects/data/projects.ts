@@ -1,14 +1,7 @@
-import {
-  Fuel, Truck, LayoutDashboard, Store,
-  type LucideIcon,
-} from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 
 export interface Project {
   slug: string;
-  iconKey: string;
-  accent: string;
-  bgAccent: string;
   year: string;
   tags: string[];
   internal?: boolean;
@@ -21,17 +14,9 @@ export interface Project {
   features: string[];
 }
 
-/* iconKey → lucide icon (single source of truth; access with `projectIcons[key] ?? Layout`) */
-export const projectIcons: Record<string, LucideIcon> = {
-  Fuel, Truck, LayoutDashboard, Store,
-};
-
 /* ── Language-independent fields ── */
 interface ProjectBase {
   slug: string;
-  iconKey: string;
-  accent: string;
-  bgAccent: string;
   year: string;
   tags: string[];
   internal?: boolean;
@@ -43,25 +28,21 @@ interface ProjectBase {
 const BASE: ProjectBase[] = [
   {
     slug: "half-tank",
-    iconKey: "Fuel", accent: "#34d399", bgAccent: "rgba(52,211,153,0.12)",
     year: "2025", tags: ["React Native", "TypeScript", "Maps", "REST API"],
     image: "half-tank.png", internal: true,
   },
   {
     slug: "cosmos-driver",
-    iconKey: "Truck", accent: "#5b8def", bgAccent: "rgba(91,141,239,0.12)",
     year: "2025", tags: ["React Native", "TypeScript", "Maps", "REST API"],
     image: "cosmos-driver.png", internal: true,
   },
   {
     slug: "cosmos-tms",
-    iconKey: "LayoutDashboard", accent: "#a78bfa", bgAccent: "rgba(167,139,250,0.12)",
     year: "2025", tags: ["React", "TypeScript", "Redux Toolkit", "REST API"],
     image: "cosmos-tms.png", internal: true,
   },
   {
     slug: "al-baraka",
-    iconKey: "Store", accent: "#f59e0b", bgAccent: "rgba(245,158,11,0.12)",
     year: "2025", tags: ["React", "TypeScript", "Chart.js", "React Query", "Axios"],
     image: "al-baraka.png", internal: true,
   },

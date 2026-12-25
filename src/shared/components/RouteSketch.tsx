@@ -116,7 +116,8 @@ const SKETCHES: Record<string, ReactNode> = {
   ),
 };
 
-export function RouteSketch({ slug }: { slug: string }) {
+/** `bare` drops the background roads, for use on top of a sign panel. */
+export function RouteSketch({ slug, bare }: { slug: string; bare?: boolean }) {
   return (
     <svg
       aria-hidden
@@ -124,7 +125,7 @@ export function RouteSketch({ slug }: { slug: string }) {
       preserveAspectRatio="xMidYMid slice"
       className="block aspect-[3/2] w-full rounded-[20px] bg-sign"
     >
-      {ROADS}
+      {!bare && ROADS}
       {SKETCHES[slug]}
     </svg>
   );

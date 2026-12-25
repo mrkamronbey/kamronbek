@@ -26,13 +26,13 @@
     "open": "Yangi loyihalarga ochiqman"
   },
   "about": {
-    "tag": "// haqimda",
-    "title": "Frontend muhandisi",
     "bio1": "Men Frontend Engineer — React & React Native asosida logistika, savdo tizimlari va mobil ilovalarda amaliy mahsulotlar yarataman. Faqat demo uchun emas — haqiqiy foydalanuvchilar uchun ishlaydigan narsalar.",
-    "bio2": "Hozirda logistika kompaniyasida haydovchilar uchun mobil ilovalar (Half Tank, Cosmos Driver) va Cosmos TMS logistika tizimini ishlab chiqyapman. Logistikada ishlash menga bir narsani o'rgatdi: yaxshi UI bitta kichik yaxshilanish butun jamoaning soatlab vaqtini tejashi mumkin.",
+    "bio2": "Hozirda logistika kompaniyasida haydovchilar uchun mobil ilovalar (Half Tank, Cosmos Driver) va Cosmos TMS logistika tizimini ishlab chiqyapman. Logistikada ishlash menga bir narsani o'rgatdi: interfeysdagi bitta kichik yaxshilanish butun jamoaning soatlab vaqtini tejashi mumkin.",
     "bio3": "Web va mobileda — xaritalar, real-time yangilanishlar, ko'p bosqichli formalar, dashboardlar... qaysi muammo bo'lmasin, uni toza arxitektura va silliq UX bilan hal qilaman.",
     "bio4": "Maqsadim oddiy — foydalanuvchi muammosini hal qiladigan va ishlatishdan zavq beradigan mahsulotlar yaratish.",
-    "available": "Yangi imkoniyatlarga ochiqman"
+    "skills": "Ko'nikmalar",
+    "experience": "Ish tarixim",
+    "write": "Menga yozing"
   },
   "experience": {
     "title": "Bosib o'tgan yo'lim",
@@ -89,41 +89,30 @@
     }
   },
   "projectsPage": {
-    "badge": "{count} ta loyiha",
-    "title_pre": "Tanlangan",
-    "title_accent": "ishlarim",
-    "lead": "Real loyihalar, amaliy tajriba va texnik yechimlar — har biri muayyan muammoni hal qilish uchun yaratilgan.",
-    "stat1": "Real loyiha",
-    "stat2": "Yil tajriba",
-    "stat3": "Texnologiyalar"
+    "lead": "Logistika va savdo uchun yaratgan mobil ilovalarim va web tizimlarim."
   },
   "projectDetail": {
     "back": "Barcha loyihalar",
     "about": "Loyiha haqida",
     "features": "Asosiy xususiyatlar",
     "tech": "Texnologiyalar",
-    "links": "Havolalar",
+    "year": "Yil",
+    "code": "Manba kodi",
     "live": "Live demo",
-    "internal": "Korporativ ichki loyiha — manba kodi ochiq emas"
+    "internal": "Ichki korporativ loyiha, kod ochiq emas",
+    "next": "Keyingi loyiha"
   },
   "blog": {
     "latest": "So'nggi maqola",
-    "all": "Barcha maqolalar",
-    "uz_only": ""
+    "all": "Barcha maqolalar"
   },
   "blogPage": {
-    "badge": "{count} ta maqola",
-    "title_pre": "Texnologiya va ",
-    "title_accent": "frontend",
-    "title_post": " haqida",
     "lead": "React, TypeScript, arxitektura va zamonaviy web texnologiyalari haqida amaliy maqolalar.",
     "all_category": "Barchasi",
-    "count": "{count} ta maqola",
-    "empty": "Bu kategoriyada hozircha maqola yo'q"
+    "filter": "Mavzu bo'yicha saralash"
   },
   "blogDetail": {
     "back": "Barcha maqolalar",
-    "tags": "Teglar",
     "more": "Boshqa maqolalar"
   },
   "contact": {
@@ -158,7 +147,6 @@
     "blog": "Blog"
   },
   "notFound": {
-    "badge": "Sahifa topilmadi",
     "title": "Bu sahifa mavjud emas",
     "desc": "Siz qidirayotgan sahifa o'chirilgan, ko'chirilgan yoki hech qachon mavjud bo'lmagan.",
     "back": "Bosh sahifaga qaytish"

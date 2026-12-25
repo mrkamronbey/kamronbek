@@ -2,26 +2,19 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft, Clock, Tag } from "lucide-react";
-import { Code2, Braces, Palette, Zap, type LucideIcon } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Container, ReadingProgress } from "@/shared/components";
-import { getPostBySlug, blogPosts } from "@/features/blog/data/blog";
+import { formatPostDate, getPostBySlug, getPosts, postSlugs } from "@/features/blog/data/blog";
+import type { Locale } from "@/i18n/routing";
 import { buildMetadata, SITE_URL, SITE_NAME } from "@/shared/seo";
 
-const CATEGORY_META: Record<string, { icon: LucideIcon; accent: string; bg: string }> = {
-  React:       { icon: Code2,   accent: "#61dafb", bg: "rgba(97,218,251,0.10)" },
-  TypeScript:  { icon: Braces,  accent: "#5b8def", bg: "rgba(91,141,239,0.10)" },
-  CSS:         { icon: Palette, accent: "#a78bfa", bg: "rgba(167,139,250,0.10)" },
-  Performance: { icon: Zap,     accent: "#34d399", bg: "rgba(52,211,153,0.10)" },
-};
-
 export function generateStaticParams() {
-  return blogPosts.map((p) => ({ slug: p.slug }));
+  return postSlugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = getPostBySlug(slug, locale);
   if (!post) return {};
   return buildMetadata({
     locale,
@@ -32,15 +25,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export default async function BlogDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+export default async function BlogDetailPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
   const { locale, slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = getPostBySlug(slug, locale);
   if (!post) notFound();
 
   const t = await getTranslations("blogDetail");
   const tm = await getTranslations({ locale, namespace: "meta" });
-  const meta = CATEGORY_META[post.category] ?? CATEGORY_META.React;
-  const Icon = meta.icon;
 
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -57,6 +48,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
+    datePublished: post.date,
     inLanguage: locale,
     keywords: post.tags.join(", "),
     author: { "@type": "Person", name: "Komronbek Sunnatov", url: SITE_URL },
@@ -65,7 +57,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
   };
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogLd) }}
@@ -75,135 +67,49 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
       <ReadingProgress />
-      {/* Header */}
-      <div className="py-20 pt-32 relative overflow-hidden" style={{ background: meta.bg }}>
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{ background: `radial-gradient(ellipse at 40% 60%, ${meta.accent}30 0%, transparent 70%)` }}
-        />
-        <Container className="relative px-12 max-md:px-6">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-sm text-muted hover:text-content transition-colors mb-8 no-underline"
-          >
-            <ArrowLeft size={15} /> {t("back")}
+      <Container className="px-12 pt-24 pb-20 max-md:px-6 max-md:pt-20 max-md:pb-14">
+        <article className="mx-auto max-w-[720px]">
+          <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 text-[15px] text-muted transition-colors hover:text-content">
+            <ArrowLeft size={16} aria-hidden /> {t("back")}
           </Link>
 
-          <div className="flex items-center gap-3 mb-5">
-            <span
-              className="inline-flex items-center gap-1.5 font-mono text-[12px] px-2.5 py-1 rounded-md"
-              style={{ color: meta.accent, background: `${meta.accent}18` }}
-            >
-              <Icon size={11} />
-              {post.category}
-            </span>
-            <span className="flex items-center gap-1.5 font-mono text-[12px] text-muted">
-              <Clock size={11} />
-              {post.readTime}
-            </span>
-            <time className="font-mono text-[12px] text-muted">{post.date}</time>
-          </div>
-
-          <h1 className="text-[clamp(26px,4vw,48px)] font-bold tracking-[-1.5px] leading-[1.12] mb-4 max-w-[700px]">
+          <h1 className="mt-6 text-[clamp(32px,4.4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-balance">
             {post.title}
           </h1>
-          <p className="text-base text-muted leading-[1.7] max-w-[580px]">{post.excerpt}</p>
-        </Container>
-      </div>
+          <p className="mt-5 text-[clamp(18px,1.6vw,21px)] leading-[1.5]">{post.excerpt}</p>
+          <p className="mt-4 text-[15px] text-muted">
+            <time dateTime={post.date}>{formatPostDate(post.date, locale)}</time>, {post.tags.join(", ")}
+          </p>
 
-      {/* Visual banner */}
-      <Container className="px-12 max-md:px-6 -mt-6">
-        <div
-          className="w-full h-[260px] max-md:h-[180px] rounded-2xl overflow-hidden border border-line relative flex items-center justify-center"
-          style={{ background: meta.bg }}
-        >
-          <div
-            className="absolute inset-0"
-            style={{ background: `radial-gradient(ellipse at 50% 50%, ${meta.accent}25 0%, transparent 70%)` }}
-          />
-          <div className="absolute inset-0 hero-bg-grid opacity-30" />
-          {/* Large icon */}
-          <div
-            className="relative w-24 h-24 rounded-3xl flex items-center justify-center"
-            style={{ background: `${meta.accent}18`, color: meta.accent }}
-          >
-            <Icon size={44} />
-          </div>
-          {/* Floating tags */}
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2">
-            {post.tags.map((t) => (
-              <span
-                key={t}
-                className="font-mono text-[12px] px-3 py-1 rounded-lg backdrop-blur-sm border"
-                style={{ color: meta.accent, borderColor: `${meta.accent}30`, background: `${meta.accent}12` }}
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-      </Container>
-
-      {/* Article body */}
-      <Container className="px-12 max-md:px-6 py-16">
-        <div className="grid grid-cols-[1fr_240px] max-lg:grid-cols-1 gap-16">
-
-          {/* Article */}
-          <article className="max-w-[680px]">
-            {post.content.map((block, i) => (
-              <div key={i} className="mb-8">
+          <div className="mt-10 space-y-5 border-t border-line pt-10 text-[17px] leading-[1.75]">
+            {post.content.map((block) => (
+              <section key={block.body}>
                 {block.heading && (
-                  <h2 className="text-[20px] font-bold tracking-[-0.5px] mb-3 text-content">
-                    {block.heading}
-                  </h2>
+                  <h2 className="mt-10 mb-3 text-[24px] font-semibold leading-[1.25] tracking-[-0.02em]">{block.heading}</h2>
                 )}
-                <p className="text-base text-muted leading-[1.85]">{block.body}</p>
-              </div>
+                <p>{block.body}</p>
+              </section>
             ))}
-          </article>
-
-          {/* Sidebar */}
-          <aside className="space-y-6 max-lg:border-t max-lg:border-line max-lg:pt-8">
-            <div>
-              <h3 className="font-mono text-xs text-muted tracking-[2px] uppercase mb-3">
-                <Tag size={11} className="inline mr-1.5" />{t("tags")}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {post.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="font-mono text-[12px] px-3 py-1.5 rounded-lg border border-line bg-elevated text-muted"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="font-mono text-xs text-muted tracking-[2px] uppercase mb-3">
-                {t("more")}
-              </h3>
-              <div className="space-y-2">
-                {blogPosts
-                  .filter((p) => p.slug !== post.slug)
-                  .slice(0, 3)
-                  .map((p) => (
-                    <Link
-                      key={p.slug}
-                      href={`/blog/${p.slug}`}
-                      className="block p-3 rounded-lg border border-line bg-elevated hover:border-accent/30 transition-all no-underline"
-                    >
-                      <p className="text-[13px] font-medium text-content leading-tight">{p.title}</p>
-                      <p className="font-mono text-[11px] text-muted mt-1">{p.readTime}</p>
-                    </Link>
-                  ))}
-              </div>
-            </div>
-          </aside>
-
-        </div>
+          </div>
+        </article>
       </Container>
-    </div>
+
+      <section className="bg-surface py-16 max-md:py-12">
+        <Container className="px-12 max-md:px-6">
+          <div className="mx-auto max-w-[720px]">
+            <h2 className="text-[26px] font-semibold tracking-[-0.02em]">{t("more")}</h2>
+            <ul className="mt-4 divide-y divide-line border-t border-line">
+              {getPosts(locale).filter((p) => p.slug !== slug).slice(0, 3).map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`} className="block py-4 text-[17px] font-medium decoration-accent decoration-2 underline-offset-[6px] hover:underline">
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

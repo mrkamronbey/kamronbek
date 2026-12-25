@@ -15,7 +15,6 @@
   --elevated:  #134635;
   --accent:    #ffcc29;
   --on-accent: #10261c;
-  --accent2:   #9fd8bd;
   --content:   #f4faf7;
   --muted:     #b0cdc0;
   --success:   #86e5b5;
@@ -32,7 +31,6 @@
 
   /* ── Shadow tokens ── */
   --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.22);
-  --shadow-card-lg: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
 
 /* ── Light mode ── */
@@ -42,7 +40,6 @@ html.light {
   --elevated:  #ffffff;
   --accent:    #00694b;
   --on-accent: #ffffff;
-  --accent2:   #2b7a5c;
   --content:   #10261c;
   --muted:     #4a6357;
   --success:   #08734f;
@@ -51,7 +48,6 @@ html.light {
   --field:     #789487;
 
   --shadow-card: 0 4px 20px rgba(99, 102, 128, 0.10);
-  --shadow-card-lg: 0 8px 32px rgba(99, 102, 128, 0.14);
 }
 
 /* ─────────────────────────────────────────
@@ -64,7 +60,6 @@ html.light {
   --color-surface:  var(--surface);
   --color-elevated: var(--elevated);
   --color-accent:   var(--accent);
-  --color-accent2:  var(--accent2);
   --color-content:  var(--content);
   --color-muted:    var(--muted);
   --color-success:  var(--success);
@@ -84,9 +79,6 @@ html.light {
   --radius-2xl: var(--r-2xl);
 
   --font-sans: var(--font-geologica), "Geologica", sans-serif;
-  --font-mono: var(--font-sans);
-
-  --animate-blink: blink 2s infinite;
 }
 
 html { scroll-behavior: smooth; }
@@ -108,11 +100,6 @@ body {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--canvas); }
 ::-webkit-scrollbar-thumb { background: var(--elevated); border-radius: 3px; }
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.3; }
-}
 
 /* The truck and the yellow line travel together when a stop is chosen. */
 .route-drive {
@@ -143,18 +130,4 @@ body {
     text-underline-offset: 5px;
   }
   .text-link:hover { color: var(--accent); }
-}
-
-/* ── Complex gradients / filters only ── */
-@layer utilities {
-  .hero-bg-grid {
-    background-image:
-      linear-gradient(color-mix(in srgb, var(--accent2) 4%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--accent2) 4%, transparent) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 40%, transparent 100%);
-  }
-  .glow-blue   { background: radial-gradient(circle, color-mix(in srgb, var(--accent2) 12%, transparent)  0%, transparent 70%); }
-  .glow-purple { background: radial-gradient(circle, color-mix(in srgb, var(--accent2) 8%, transparent) 0%, transparent 70%); }
-  .blog-thumb-bg     { background: linear-gradient(135deg, color-mix(in srgb, var(--accent2) 8%, transparent), color-mix(in srgb, var(--accent2) 8%, transparent)); }
 }
