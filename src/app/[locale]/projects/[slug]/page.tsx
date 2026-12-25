@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import NextImage from "next/image";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft, ExternalLink, CheckCircle2, Lock, Layout } from "lucide-react";
 import { Container } from "@/shared/components";
@@ -207,7 +207,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 p-4 bg-accent text-white rounded-lg no-underline transition-all hover:bg-[#4a7de0]"
+                className="flex items-center gap-3 p-4 bg-accent text-on-accent rounded-lg no-underline transition-all hover:opacity-90"
               >
                 <ExternalLink size={18} />
                 <span className="font-medium text-sm">{t("live")}</span>

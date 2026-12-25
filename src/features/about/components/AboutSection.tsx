@@ -26,7 +26,7 @@ export function AboutSection() {
           <div>
             <div className="flex items-center gap-4 mb-6">
               <Image
-                src="/myphoto.png"
+                src="/myphoto.webp"
                 alt="Komronbek Sunnatov"
                 width={56}
                 height={56}

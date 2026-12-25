@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geologica, Space_Mono, JetBrains_Mono } from "next/font/google";
+import { Geologica } from "next/font/google";
 import { getLocale } from "next-intl/server";
 import { SITE_URL, SITE_NAME } from "@/shared/seo";
 import "./globals.css";
@@ -11,19 +11,8 @@ const geologica = Geologica({
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "700"],
-  display: "swap",
-});
+/* Runs before first paint so light-theme visitors never see a dark flash. */
+const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.add("light")}catch{}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0f",
+  themeColor: "#0a2e22",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -48,8 +37,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang={locale} suppressHydrationWarning data-scroll-behavior="smooth"
-      className={`${geologica.variable} ${spaceMono.variable} ${jetbrainsMono.variable}`}
+      className={geologica.variable}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

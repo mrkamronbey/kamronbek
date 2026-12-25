@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, Layout } from "lucide-react";
 import { type Project, projectIcons } from "@/features/projects/data/projects";
 

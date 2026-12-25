@@ -1,6 +1,8 @@
 export interface ExperienceItem {
   company: string;
   role: string;
+  /** YYYY-MM, orders the stops on the route. */
+  start: string;
   period: string;
   location: string;
   desc: string;
@@ -13,6 +15,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
   uz: [
     {
       company: "Windermer Pro LLC",
+      start: "2025-02",
       role: "Frontend va Mobil dasturchi",
       period: "Fevral 2025 — Hozir",
       location: "Toshkent · Gibrid · To'liq stavka",
@@ -27,6 +30,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "Software System Pro",
+      start: "2023-08",
       role: "Frontend va Mobil dasturchi",
       period: "Avgust 2023 — Dekabr 2025",
       location: "Masofaviy · Shartnoma asosida",
@@ -40,6 +44,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "Abutech",
+      start: "2024-05",
       role: "Frontend dasturchi",
       period: "May 2024 — Avgust 2024",
       location: "Toshkent · Ofisda · To'liq stavka",
@@ -53,6 +58,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "Supersite uz",
+      start: "2022-10",
       role: "Frontend dasturchi",
       period: "Oktyabr 2022 — Iyul 2023",
       location: "Toshkent · Gibrid · Yarim stavka",
@@ -66,6 +72,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "O'zbekiston Innovatsion Rivojlanish Vazirligi",
+      start: "2022-05",
       role: "Frontend dasturchi",
       period: "May 2022 — Oktyabr 2022",
       location: "Toshkent · Gibrid · Yarim stavka",
@@ -82,6 +89,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
   en: [
     {
       company: "Windermer Pro LLC",
+      start: "2025-02",
       role: "Frontend & Mobile Developer",
       period: "February 2025 — Present",
       location: "Tashkent · Hybrid · Full-time",
@@ -96,6 +104,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "Software System Pro",
+      start: "2023-08",
       role: "Frontend & Mobile Developer",
       period: "August 2023 — December 2025",
       location: "Remote · Contract",
@@ -109,6 +118,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "Abutech",
+      start: "2024-05",
       role: "Frontend Developer",
       period: "May 2024 — August 2024",
       location: "Tashkent · On-site · Full-time",
@@ -122,6 +132,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "Supersite uz",
+      start: "2022-10",
       role: "Frontend Developer",
       period: "October 2022 — July 2023",
       location: "Tashkent · Hybrid · Part-time",
@@ -135,6 +146,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "Ministry of Innovative Development of Uzbekistan",
+      start: "2022-05",
       role: "Frontend Developer",
       period: "May 2022 — October 2022",
       location: "Tashkent · Hybrid · Part-time",
@@ -151,6 +163,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
   ru: [
     {
       company: "Windermer Pro LLC",
+      start: "2025-02",
       role: "Frontend и мобильный разработчик",
       period: "Февраль 2025 — настоящее время",
       location: "Ташкент · Гибрид · Full-time",
@@ -165,6 +178,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "Software System Pro",
+      start: "2023-08",
       role: "Frontend и мобильный разработчик",
       period: "Август 2023 — Декабрь 2025",
       location: "Удалённо · Контракт",
@@ -178,6 +192,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "Abutech",
+      start: "2024-05",
       role: "Frontend разработчик",
       period: "Май 2024 — Август 2024",
       location: "Ташкент · Офис · Full-time",
@@ -191,6 +206,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "Supersite uz",
+      start: "2022-10",
       role: "Frontend разработчик",
       period: "Октябрь 2022 — Июль 2023",
       location: "Ташкент · Гибрид · Part-time",
@@ -204,6 +220,7 @@ export const EXPERIENCE: Record<"uz" | "en" | "ru", ExperienceItem[]> = {
     },
     {
       company: "Министерство инновационного развития Узбекистана",
+      start: "2022-05",
       role: "Frontend разработчик",
       period: "Май 2022 — Октябрь 2022",
       location: "Ташкент · Гибрид · Part-time",

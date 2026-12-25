@@ -25,7 +25,7 @@ export function BlogGrid() {
               onClick={() => setActive(cat)}
               className={`font-mono text-[13px] px-4 py-2 rounded-lg border transition-all ${
                 active === cat
-                  ? "bg-accent text-white border-accent"
+                  ? "bg-accent text-on-accent border-accent"
                   : "text-muted border-line hover:text-content hover:border-accent/30 bg-transparent"
               }`}
             >

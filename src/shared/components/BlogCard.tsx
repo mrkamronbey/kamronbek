@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Code2, Braces, Palette, Zap, Clock, ArrowRight, type LucideIcon } from "lucide-react";
 import type { BlogPost } from "@/features/blog/data/blog";
 

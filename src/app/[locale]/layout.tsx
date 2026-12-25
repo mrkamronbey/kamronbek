@@ -50,7 +50,7 @@ function siteGraph(locale: string) {
         name: PERSON.name,
         alternateName: PERSON.alternateNames,
         url: SITE_URL,
-        image: `${SITE_URL}/myphoto.png`,
+        image: `${SITE_URL}/myphoto.webp`,
         jobTitle: PERSON.role,
         description:
           "Frontend Engineer with 3+ years of experience building real web and mobile products for logistics, sales and mobile-first apps using React, Next.js, TypeScript and React Native.",

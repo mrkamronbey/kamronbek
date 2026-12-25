@@ -11,29 +11,19 @@
   },
   "nav": {
     "home": "Home",
-    "services": "Services",
     "projects": "Projects",
+    "experience": "Experience",
+    "services": "Services",
     "blog": "Blog",
-    "contact": "Contact",
-    "cta": "Contact"
+    "cta": "Contact",
+    "menu": "Menu"
   },
   "hero": {
-    "greeting": "Hello, I'm",
-    "available": "Available for work",
-    "desc": "Frontend Engineer — building real products for real users in logistics, sales systems, and mobile-first apps.",
-    "btn_projects": "Projects →",
-    "btn_contact": "Contact",
-    "open": "Open to new opportunities",
+    "desc": "I build web and mobile apps for drivers, dispatchers and shops.",
+    "proof": "More than 200 employees use the system I work on every day.",
+    "btn_projects": "See projects",
     "cv": "Download CV",
-    "stat_exp": "Years exp",
-    "stat_projects": "Projects",
-    "stat_tech": "Technologies",
-    "skill1_label": "Frontend Engineer",
-    "skill1_sub": "React · Next.js · TypeScript",
-    "skill2_label": "UI Craftsman",
-    "skill2_sub": "Tailwind · Figma · SCSS",
-    "skill3_label": "25+ Projects",
-    "skill3_sub": "3+ years exp"
+    "open": "Open to new projects"
   },
   "about": {
     "tag": "// about",
@@ -45,33 +35,58 @@
     "available": "Open to new opportunities"
   },
   "experience": {
-    "tag": "// experience",
-    "title": "Work history",
-    "current": "Current"
+    "title": "The road so far",
+    "hint": "Choose a workplace",
+    "note": "Working in logistics taught me one thing: a small interface improvement can save a whole team hours of work.",
+    "about": "About me"
   },
   "services": {
-    "tag": "// services",
-    "title": "What I can do",
-    "subtitle": "Core services I offer as a frontend engineer",
-    "cta": "Request →",
-    "s1_title": "Web app development",
-    "s1_desc": "Fast, modern and SEO-optimized web apps built with React and Next.js.",
-    "s2_title": "UI/UX Implementation",
-    "s2_desc": "Turning Figma designs into pixel-perfect code. Responsive and accessible interfaces.",
-    "s3_title": "Performance optimization",
-    "s3_desc": "Speeding up existing projects: bundle size, lazy loading, Core Web Vitals.",
-    "s4_title": "API integration",
-    "s4_desc": "Working with REST API and GraphQL, full backend integration and state management.",
-    "s5_title": "Mobile-first design",
-    "s5_desc": "Building responsive interfaces that look perfect on every device.",
-    "s6_title": "Code audit & consulting",
-    "s6_desc": "Reviewing project code, introducing best practices and architecture advice."
+    "title": "How I can help",
+    "cta": "Discuss a project",
+    "s1_title": "A mobile app",
+    "s1_desc": "One app for iOS and Android: maps, documents, live location.",
+    "s2_title": "A web system or site",
+    "s2_desc": "Dashboards, CRMs and company websites.",
+    "s3_title": "Improving what you have",
+    "s3_desc": "I clean up the code, make it faster and refresh the interface."
   },
   "projects": {
-    "tag": "// projects",
-    "title": "Selected works",
-    "subtitle": "Real projects and practical experience",
-    "all": "All projects →"
+    "title": "Projects",
+    "all": "All projects",
+    "problem": "Problem",
+    "did": "What I did",
+    "result": "Result",
+    "details": "More about {name}",
+    "items": {
+      "half-tank": {
+        "name": "Half Tank",
+        "kind": "Fuel app for drivers",
+        "problem": "Drivers need a nearby, cheap fuel station along their route.",
+        "did": "Built the React Native app from scratch: map, price comparison, payment history.",
+        "result": "Drivers pick a station and track their fuel use in one app."
+      },
+      "cosmos-driver": {
+        "name": "Cosmos Driver",
+        "kind": "Driver app",
+        "problem": "Drivers need cargo status, addresses and documents at hand.",
+        "did": "Built the React Native app from scratch: cargo, map, document uploads.",
+        "result": "Dispatchers see where each driver is in Cosmos TMS, in real time."
+      },
+      "cosmos-tms": {
+        "name": "Cosmos TMS",
+        "kind": "Logistics management system",
+        "problem": "Components had grown too large, code was repeated and pages re-rendered needlessly.",
+        "did": "Split the code into small parts, moved repeated logic into hooks and reworked the interface.",
+        "result": "The system is faster and easier to use. More than 200 employees work in it daily."
+      },
+      "al-baraka": {
+        "name": "Al-baraka",
+        "kind": "Multi-branch retail management",
+        "problem": "Sales, stock and customer debt across several branches need to be tracked together.",
+        "did": "Built the admin panel: sales, stock, returns, debt, staff and receipt printing.",
+        "result": "Revenue, expenses and net profit are visible by branch in real time."
+      }
+    }
   },
   "projectsPage": {
     "badge": "{count} projects",
@@ -92,10 +107,9 @@
     "internal": "Internal company project — source code is private"
   },
   "blog": {
-    "tag": "// blog",
-    "title": "Latest articles",
-    "subtitle": "I write about technology and frontend",
-    "all": "All articles →"
+    "latest": "Latest article",
+    "all": "All articles",
+    "uz_only": "In Uzbek"
   },
   "blogPage": {
     "badge": "{count} articles",
@@ -113,19 +127,14 @@
     "more": "More articles"
   },
   "contact": {
-    "tag": "// contact",
-    "title": "Your idea + my code",
-    "idea": "Your idea",
-    "code": "my code",
-    "subtitle": "New project, freelance collaboration or just saying hello? Get in touch.",
-    "lead": "New project, freelance collaboration or just saying hello? Reach out with any question.",
-    "email": "Send email",
-    "open": "Open to new opportunities",
+    "title": "Tell me about your project",
+    "lead": "For a new project, a collaboration or a question, fill in the form or write wherever suits you.",
+    "phone": "Phone",
     "form_title": "Send a message",
     "form_sub": "I usually respond within 24 hours.",
     "form": {
       "name_label": "Name",
-      "name_ph": "Komronbek Sunnatov",
+      "name_ph": "Your name",
       "email_label": "Email",
       "email_ph": "email@example.com",
       "subject_label": "Subject",

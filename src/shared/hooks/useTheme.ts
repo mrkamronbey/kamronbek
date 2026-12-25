@@ -1,28 +1,26 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 
 type Theme = "dark" | "light";
 
-export function useTheme() {
-  const [theme, setTheme] = useState<Theme>("dark");
+/* The `light` class on <html> is the source of truth; an inline script in the root layout sets it before paint. */
+const isLight = () => document.documentElement.classList.contains("light");
 
-  useEffect(() => {
-    const stored = (localStorage.getItem("theme") as Theme) ?? "dark";
-    applyTheme(stored);
-    setTheme(stored);
-  }, []);
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+
+export function useTheme() {
+  const theme = useSyncExternalStore<Theme>(subscribe, () => (isLight() ? "light" : "dark"), () => "dark");
 
   const toggleTheme = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    applyTheme(next);
-    setTheme(next);
+    const next: Theme = isLight() ? "dark" : "light";
+    document.documentElement.classList.toggle("light", next === "light");
     localStorage.setItem("theme", next);
   };
 
   return { theme, toggleTheme };
-}
-
-function applyTheme(theme: Theme) {
-  document.documentElement.classList.toggle("light", theme === "light");
 }

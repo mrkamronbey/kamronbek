@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft, Clock, Tag } from "lucide-react";
 import { Code2, Braces, Palette, Zap, type LucideIcon } from "lucide-react";

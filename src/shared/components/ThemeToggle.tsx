@@ -9,8 +9,9 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
+      aria-label={theme === "dark" ? "Light mode" : "Dark mode"}
       title={theme === "dark" ? "Light mode" : "Dark mode"}
-      className="w-9 h-9 flex items-center justify-center rounded-md border border-line text-muted hover:text-content hover:border-accent/40 transition-all"
+      className="size-11 flex items-center justify-center rounded-md text-muted hover:text-content transition-all"
     >
       {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
     </button>

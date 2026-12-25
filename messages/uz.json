@@ -11,29 +11,19 @@
   },
   "nav": {
     "home": "Bosh sahifa",
-    "services": "Xizmatlar",
     "projects": "Loyihalar",
+    "experience": "Tajriba",
+    "services": "Xizmatlar",
     "blog": "Blog",
-    "contact": "Bog'lanish",
-    "cta": "Bog'lanish"
+    "cta": "Bog'lanish",
+    "menu": "Menyu"
   },
   "hero": {
-    "greeting": "Salom, men",
-    "available": "Ish uchun ochiq",
-    "desc": "Frontend Muhandisi — logistika, savdo tizimlari va mobil ilovalarda haqiqiy foydalanuvchilar uchun ishlaydigan mahsulotlar yarataman.",
-    "btn_projects": "Loyihalar →",
-    "btn_contact": "Bog'lanish",
-    "open": "Yangi loyihalarga ochiqman",
+    "desc": "Haydovchilar, dispetcherlar va do'konlar uchun web va mobil ilovalar yarataman.",
+    "proof": "Hozir ishlayotgan tizimimdan har kuni 200 dan ortiq xodim foydalanadi.",
+    "btn_projects": "Loyihalarni ko'rish",
     "cv": "CV yuklab olish",
-    "stat_exp": "Yil tajriba",
-    "stat_projects": "Loyihalar",
-    "stat_tech": "Texnologiyalar",
-    "skill1_label": "Frontend Muhandisi",
-    "skill1_sub": "React · Next.js · TypeScript",
-    "skill2_label": "UI Craftsman",
-    "skill2_sub": "Tailwind · Figma · SCSS",
-    "skill3_label": "25+ Loyiha",
-    "skill3_sub": "3+ yil tajriba"
+    "open": "Yangi loyihalarga ochiqman"
   },
   "about": {
     "tag": "// haqimda",
@@ -45,33 +35,58 @@
     "available": "Yangi imkoniyatlarga ochiqman"
   },
   "experience": {
-    "tag": "// tajriba",
-    "title": "Ish tarixi",
-    "current": "Hozir"
+    "title": "Bosib o'tgan yo'lim",
+    "hint": "Ish joyini tanlang",
+    "note": "Logistikada ishlash menga bir narsani o'rgatdi: interfeysdagi kichik yaxshilanish butun jamoaning soatlab vaqtini tejashi mumkin.",
+    "about": "Men haqimda"
   },
   "services": {
-    "tag": "// xizmatlar",
-    "title": "Nima qila olaman?",
-    "subtitle": "Frontend muhandisi sifatida taklif etadigan asosiy xizmatlarim",
-    "cta": "Buyurtma berish →",
-    "s1_title": "Web ilovalar yaratish",
-    "s1_desc": "React va Next.js asosida tezkor, zamonaviy va SEO-optimallashtirilgan web ilovalar.",
-    "s2_title": "UI/UX Implementation",
-    "s2_desc": "Figma dizaynlarini piksel-perfekt kodga aylantirish. Responsive va accessible interfeyslar.",
-    "s3_title": "Performance optimallashtirish",
-    "s3_desc": "Mavjud loyihalarni tezlashtirish: bundle size, lazy loading, Core Web Vitals yaxshilash.",
-    "s4_title": "API integratsiya",
-    "s4_desc": "REST API va GraphQL bilan ishlash, backend bilan to'liq integratsiya va state management.",
-    "s5_title": "Mobile-first dizayn",
-    "s5_desc": "Barcha qurilmalarda mukammal ko'rinadigan responsive interfeyslar yaratish.",
-    "s6_title": "Kod audit va konsultatsiya",
-    "s6_desc": "Loyiha kodini tekshirish, best practices joriy etish va arxitektura bo'yicha maslahat."
+    "title": "Qanday yordam bera olaman",
+    "cta": "Loyihani muhokama qilish",
+    "s1_title": "Mobil ilova",
+    "s1_desc": "iOS va Android uchun bitta ilova: xarita, hujjatlar, real vaqtdagi joylashuv.",
+    "s2_title": "Web tizim yoki sayt",
+    "s2_desc": "Boshqaruv panellari, CRM va korporativ saytlar.",
+    "s3_title": "Mavjud loyihani yaxshilash",
+    "s3_desc": "Kodni tartibga solaman, tezlashtiraman va interfeysni yangilayman."
   },
   "projects": {
-    "tag": "// loyihalar",
-    "title": "Tanlangan ishlar",
-    "subtitle": "Real loyihalar va amaliy tajriba",
-    "all": "Barchasi →"
+    "title": "Loyihalar",
+    "all": "Barcha loyihalar",
+    "problem": "Muammo",
+    "did": "Nima qildim",
+    "result": "Natija",
+    "details": "{name} haqida batafsil",
+    "items": {
+      "half-tank": {
+        "name": "Half Tank",
+        "kind": "Haydovchilar uchun yoqilg'i ilovasi",
+        "problem": "Haydovchiga yo'nalishi bo'ylab yaqin va arzon yoqilg'i shaxobchasi kerak.",
+        "did": "Mobil ilovani React Native'da noldan yaratdim: xarita, narxlarni solishtirish, to'lovlar tarixi.",
+        "result": "Haydovchi shaxobchani tanlaydi va yoqilg'i sarfini bitta ilovada nazorat qiladi."
+      },
+      "cosmos-driver": {
+        "name": "Cosmos Driver",
+        "kind": "Haydovchi ilovasi",
+        "problem": "Yuk holati, manzili va hujjatlari haydovchining qo'lida bo'lishi kerak.",
+        "did": "Mobil ilovani React Native'da noldan yaratdim: yuklar, xarita, hujjat yuklash.",
+        "result": "Dispetcherlar haydovchi qayerdaligini Cosmos TMS'da real vaqtda ko'radi."
+      },
+      "cosmos-tms": {
+        "name": "Cosmos TMS",
+        "kind": "Logistikani boshqarish tizimi",
+        "problem": "Komponentlar kattalashib ketgan, kod takrorlangan, sahifalar keraksiz qayta chizilgan.",
+        "did": "Kodni kichik bo'laklarga ajratdim, takroriy logikani hook'larga chiqardim, interfeysni qayta ishladim.",
+        "result": "Tizim tezlashdi va qulaylashdi. Undan har kuni 200 dan ortiq xodim foydalanadi."
+      },
+      "al-baraka": {
+        "name": "Al-baraka",
+        "kind": "Ko'p filialli savdo boshqaruvi",
+        "problem": "Bir nechta filialning sotuvi, ombori va mijozlar qarzini birga kuzatish kerak.",
+        "did": "Admin panel yaratdim: sotuv, qoldiq, qaytarish, qarz, xodimlar va chek chiqarish.",
+        "result": "Daromad, xarajat va sof foyda filiallar kesimida real vaqtda ko'rinadi."
+      }
+    }
   },
   "projectsPage": {
     "badge": "{count} ta loyiha",
@@ -92,10 +107,9 @@
     "internal": "Korporativ ichki loyiha — manba kodi ochiq emas"
   },
   "blog": {
-    "tag": "// blog",
-    "title": "So'nggi maqolalar",
-    "subtitle": "Texnologiya va frontend haqida yozaman",
-    "all": "Barcha maqolalar →"
+    "latest": "So'nggi maqola",
+    "all": "Barcha maqolalar",
+    "uz_only": ""
   },
   "blogPage": {
     "badge": "{count} ta maqola",
@@ -113,19 +127,14 @@
     "more": "Boshqa maqolalar"
   },
   "contact": {
-    "tag": "// bog'lanish",
-    "title": "Sizning g'oyangiz + mening kodim",
-    "idea": "Sizning g'oyangiz",
-    "code": "mening kodim",
-    "subtitle": "Yangi loyiha, freelance hamkorlik yoki shunchaki salomlashmoqchimisiz? Murojaat qiling.",
-    "lead": "Yangi loyiha, freelance hamkorlik yoki shunchaki salomlashmoqchimisiz? Har qanday savol bilan murojaat qiling.",
-    "email": "Email jo'natish",
-    "open": "Yangi loyihalarga ochiqman",
+    "title": "Loyihangiz haqida yozing",
+    "lead": "Yangi loyiha, hamkorlik yoki savol bo'lsa, formani to'ldiring yoki o'zingizga qulay joyda yozing.",
+    "phone": "Telefon",
     "form_title": "Xabar yuboring",
     "form_sub": "Odatda 24 soat ichida javob beraman.",
     "form": {
       "name_label": "Ism",
-      "name_ph": "Komronbek Sunnatov",
+      "name_ph": "Ismingiz",
       "email_label": "Email",
       "email_ph": "email@example.com",
       "subject_label": "Mavzu",

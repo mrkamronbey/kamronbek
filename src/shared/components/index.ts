@@ -7,4 +7,3 @@ export { ProjectCard } from "./ProjectCard";
 export { BlogCard } from "./BlogCard";
 export { ContactForm } from "./ContactForm";
 export { ReadingProgress } from "./ReadingProgress";
-export { Divider } from "./Divider";

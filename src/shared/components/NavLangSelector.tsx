@@ -43,9 +43,10 @@ export function NavLangSelector() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 font-mono text-[13px] text-muted hover:text-content px-3 py-2 rounded-md border border-transparent hover:border-line transition-all"
+        aria-expanded={open}
+        className="flex items-center gap-1.5 min-h-11 text-[14px] text-muted hover:text-content px-3 max-sm:px-2 rounded-md border border-transparent hover:border-line transition-all"
       >
-        <Globe size={13} />
+        <Globe size={13} className="max-sm:hidden" />
         <span>{locale.toUpperCase()}</span>
         <ChevronDown
           size={11}

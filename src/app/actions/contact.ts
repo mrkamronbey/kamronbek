@@ -3,49 +3,64 @@
 import { Resend } from "resend";
 import { PERSON } from "@/shared/site";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
-export type ContactStatus = "idle" | "loading" | "success" | "error";
+export type ContactStatus = "idle" | "success" | "error";
 
 export interface ContactState {
   status: ContactStatus;
   /** Translation key under the `contact.status` namespace (resolved on the client). */
   messageKey?: "required" | "not_configured" | "failed" | "success";
+  /** What the visitor typed, returned on failure so nothing is lost. */
+  values?: { name: string; email: string; subject: string; message: string };
 }
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export async function sendContactEmail(
   _prev: ContactState,
   formData: FormData
 ): Promise<ContactState> {
-  const name    = (formData.get("name")    as string)?.trim();
-  const email   = (formData.get("email")   as string)?.trim();
-  const subject = (formData.get("subject") as string)?.trim();
-  const message = (formData.get("message") as string)?.trim();
+  const read = (key: string) => String(formData.get(key) ?? "").trim();
+  const values = {
+    name: read("name"),
+    email: read("email"),
+    subject: read("subject"),
+    message: read("message"),
+  };
+  const { name, email, subject, message } = values;
 
   if (!name || !email || !message) {
-    return { status: "error", messageKey: "required" };
+    return { status: "error", messageKey: "required", values };
   }
 
   if (!process.env.RESEND_API_KEY) {
-    return { status: "error", messageKey: "not_configured" };
+    return { status: "error", messageKey: "not_configured", values };
   }
 
   try {
-    await resend.emails.send({
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    // Resend reports API failures in `error` instead of throwing.
+    const { error } = await resend.emails.send({
       from:    "portfolio@sunnatoff.dev",
       to:      PERSON.email,
-      subject: subject ? `[Portfolio] ${subject}` : `[Portfolio] ${name}`,
+      replyTo: email,
+      subject: `[Portfolio] ${subject || name}`,
       html: `
         <h2>Yangi xabar — Sunnatoff.dev Portfolio</h2>
-        <p><strong>Ism:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        ${subject ? `<p><strong>Mavzu:</strong> ${subject}</p>` : ""}
+        <p><strong>Ism:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        ${subject ? `<p><strong>Mavzu:</strong> ${escapeHtml(subject)}</p>` : ""}
         <hr/>
-        <p>${message.replace(/\n/g, "<br/>")}</p>
+        <p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>
       `,
     });
+    if (error) {
+      console.error("Contact email failed:", error);
+      return { status: "error", messageKey: "failed", values };
+    }
     return { status: "success", messageKey: "success" };
-  } catch {
-    return { status: "error", messageKey: "failed" };
+  } catch (error) {
+    console.error("Contact email failed:", error);
+    return { status: "error", messageKey: "failed", values };
   }
 }

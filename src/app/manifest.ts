@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Komronbek Sunnatov — Frontend Engineer building products for logistics, sales and mobile apps with React, Next.js, TypeScript and React Native.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0a0a0f",
-    theme_color: "#0a0a0f",
+    background_color: "#0a2e22",
+    theme_color: "#0a2e22",
     lang: "uz",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

@@ -1,42 +1,52 @@
-"use client";
-
-import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
-import { Container, ProjectCard } from "@/shared/components";
+import { Link } from "@/i18n/navigation";
+import { Container } from "@/shared/components";
 import { getProjects } from "@/features/projects/data/projects";
 import type { Locale } from "@/i18n/routing";
+import { RouteSketch } from "./RouteSketch";
 
 export function ProjectsSection() {
   const t = useTranslations("projects");
   const locale = useLocale() as Locale;
-  const projects = getProjects(locale);
 
   return (
-    <section id="projects" className="bg-surface py-[100px]">
+    <section id="projects" className="scroll-mt-16 py-24 max-md:py-16">
       <Container className="px-12 max-md:px-6">
-        <p className="font-mono text-xs text-accent tracking-[2px] uppercase mb-3">{t("tag")}</p>
-
-        <div className="flex justify-between items-end flex-wrap gap-4 mb-16">
-          <div>
-            <h2 className="text-[clamp(28px,4vw,44px)] font-bold tracking-[-1px] leading-[1.1] mb-4">
-              {t("title")}
-            </h2>
-            <p className="text-base text-muted leading-[1.7] max-w-[500px]">
-              {t("subtitle")}
-            </p>
-          </div>
-          <Link
-            href="/projects"
-            className="inline-flex items-center bg-transparent text-content font-medium text-sm px-5 py-2.5 rounded-lg no-underline border border-line transition-all hover:border-content/20 hover:bg-elevated"
-          >
-            {t("all")}
-          </Link>
+        <div className="mb-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 max-md:mb-8">
+          <h2 className="section-title">{t("title")}</h2>
+          <Link href="/projects" className="text-link">{t("all")}</Link>
         </div>
 
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-5">
-          {projects.slice(0, 3).map((p, i) => (
-            <ProjectCard key={p.slug} project={p} index={i} />
-          ))}
+        <div className="space-y-20 max-md:space-y-14">
+          {getProjects(locale).map(({ slug, tags }) => {
+            const name = t(`items.${slug}.name`);
+            return (
+              <article key={slug} className="grid items-start lg:items-center gap-x-16 gap-y-6 md:grid-cols-2 max-lg:gap-x-10">
+                <RouteSketch slug={slug} />
+
+                <div>
+                  <h3 className="text-[clamp(26px,3vw,38px)] font-semibold leading-[1.1] tracking-[-0.025em]">
+                    {name}
+                  </h3>
+                  <p className="mt-1.5 text-[17px] text-muted">{t(`items.${slug}.kind`)}</p>
+
+                  <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-[15px] leading-[1.6] max-sm:grid-cols-1 max-sm:gap-y-1">
+                    {(["problem", "did", "result"] as const).map((key) => (
+                      <div key={key} className="contents">
+                        <dt className="font-semibold max-sm:mt-2">{t(key)}</dt>
+                        <dd className="max-w-[48ch] text-muted">{t(`items.${slug}.${key}`)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <p className="mt-5 text-[14px] text-muted">{tags.join(", ")}</p>
+                  <Link href={`/projects/${slug}`} className="text-link mt-4">
+                    {t("details", { name })}
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </Container>
     </section>

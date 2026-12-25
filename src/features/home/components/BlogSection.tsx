@@ -1,39 +1,26 @@
-"use client";
-
-import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Container, BlogCard } from "@/shared/components";
+import { Link } from "@/i18n/navigation";
+import { Container } from "@/shared/components";
 import { blogPosts } from "@/features/blog/data/blog";
 
+/** One line only: the newest article and a way to the rest. */
 export function BlogSection() {
   const t = useTranslations("blog");
+  const post = blogPosts[0];
+  const note = t("uz_only"); // articles exist only in Uzbek; say so in other languages
 
   return (
-    <section id="blog" className="bg-canvas py-[100px]">
+    <section id="blog" className="scroll-mt-16">
       <Container className="px-12 max-md:px-6">
-        <p className="font-mono text-xs text-accent tracking-[2px] uppercase mb-3">{t("tag")}</p>
-
-        <div className="flex justify-between items-end flex-wrap gap-4 mb-16">
-          <div>
-            <h2 className="text-[clamp(28px,4vw,44px)] font-bold tracking-[-1px] leading-[1.1] mb-4">
-              {t("title")}
-            </h2>
-            <p className="text-base text-muted leading-[1.7] max-w-[500px]">
-              {t("subtitle")}
-            </p>
-          </div>
-          <Link
-            href="/blog"
-            className="inline-flex items-center bg-transparent text-content font-medium text-sm px-5 py-2.5 rounded-lg no-underline border border-line transition-all hover:border-content/20 hover:bg-surface"
-          >
-            {t("all")}
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-3 max-lg:grid-cols-2 max-md:grid-cols-1 gap-5">
-          {blogPosts.slice(0, 3).map((post) => (
-            <BlogCard key={post.slug} post={post} />
-          ))}
+        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-line py-8">
+          <h2 className="text-[15px] text-muted">{t("latest")}</h2>
+          <p className="flex-1 basis-[320px] text-[17px]">
+            <Link href={`/blog/${post.slug}`} lang="uz" className="font-medium hover:text-accent hover:underline underline-offset-4">
+              {post.title}
+            </Link>
+            {note && <span className="ml-3 text-[14px] text-muted">{note}</span>}
+          </p>
+          <Link href="/blog" className="text-link">{t("all")}</Link>
         </div>
       </Container>
     </section>

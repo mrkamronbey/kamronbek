@@ -1,99 +1,60 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState } from "react";
 import { useTranslations } from "next-intl";
-import { Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { sendContactEmail, type ContactState } from "@/app/actions/contact";
 
 const initial: ContactState = { status: "idle" };
+
+const label = "mb-1.5 block text-[14px] font-medium";
+const input =
+  "w-full rounded-lg border border-field bg-canvas px-4 py-3 text-[16px] text-content placeholder:text-muted outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/30";
 
 export function ContactForm() {
   const t = useTranslations("contact.form");
   const ts = useTranslations("contact.status");
   const [state, action, pending] = useActionState(sendContactEmail, initial);
-  const formRef = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    if (state.status === "success") formRef.current?.reset();
-  }, [state.status]);
+  // React resets the form after every action; on failure, hand the typed values back.
+  const v = state.values;
 
   return (
-    <form ref={formRef} action={action} className="space-y-4">
-
-      <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-4">
+    <form action={action} className="space-y-4">
+      <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
         <div>
-          <label className="block font-mono text-[11px] text-muted uppercase tracking-[1.5px] mb-2">
-            {t("name_label")} *
-          </label>
-          <input
-            name="name"
-            required
-            placeholder={t("name_ph")}
-            className="w-full bg-canvas border border-line rounded-lg px-4 py-2.5 text-sm text-content placeholder:text-muted/50 outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/10 transition-all"
-          />
+          <label htmlFor="cf-name" className={label}>{t("name_label")} *</label>
+          <input id="cf-name" name="name" required autoComplete="name" defaultValue={v?.name} placeholder={t("name_ph")} className={input} />
         </div>
         <div>
-          <label className="block font-mono text-[11px] text-muted uppercase tracking-[1.5px] mb-2">
-            {t("email_label")} *
-          </label>
-          <input
-            name="email"
-            type="email"
-            required
-            placeholder={t("email_ph")}
-            className="w-full bg-canvas border border-line rounded-lg px-4 py-2.5 text-sm text-content placeholder:text-muted/50 outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/10 transition-all"
-          />
+          <label htmlFor="cf-email" className={label}>{t("email_label")} *</label>
+          <input id="cf-email" name="email" type="email" required autoComplete="email" defaultValue={v?.email} placeholder={t("email_ph")} className={input} />
         </div>
       </div>
-
       <div>
-        <label className="block font-mono text-[11px] text-muted uppercase tracking-[1.5px] mb-2">
-          {t("subject_label")}
-        </label>
-        <input
-          name="subject"
-          placeholder={t("subject_ph")}
-          className="w-full bg-canvas border border-line rounded-lg px-4 py-2.5 text-sm text-content placeholder:text-muted/50 outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/10 transition-all"
-        />
+        <label htmlFor="cf-subject" className={label}>{t("subject_label")}</label>
+        <input id="cf-subject" name="subject" defaultValue={v?.subject} placeholder={t("subject_ph")} className={input} />
       </div>
-
       <div>
-        <label className="block font-mono text-[11px] text-muted uppercase tracking-[1.5px] mb-2">
-          {t("message_label")} *
-        </label>
-        <textarea
-          name="message"
-          required
-          rows={5}
-          placeholder={t("message_ph")}
-          className="w-full bg-canvas border border-line rounded-lg px-4 py-2.5 text-sm text-content placeholder:text-muted/50 outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/10 transition-all resize-none"
-        />
+        <label htmlFor="cf-message" className={label}>{t("message_label")} *</label>
+        <textarea id="cf-message" name="message" required rows={5} defaultValue={v?.message} placeholder={t("message_ph")} className={`${input} resize-y`} />
       </div>
 
-      {/* Status message */}
-      {state.status === "success" && state.messageKey && (
-        <div className="flex items-center gap-2 text-success bg-success/[0.08] border border-success/20 px-4 py-3 rounded-lg text-sm">
-          <CheckCircle size={16} />
-          {ts(state.messageKey)}
-        </div>
-      )}
-      {state.status === "error" && state.messageKey && (
-        <div className="flex items-center gap-2 text-[#f87171] bg-[#f87171]/[0.08] border border-[#f87171]/20 px-4 py-3 rounded-lg text-sm">
-          <AlertCircle size={16} />
-          {ts(state.messageKey)}
-        </div>
-      )}
+      <div role="status">
+        {state.messageKey && (
+          <p className={`flex items-center gap-2 text-[15px] ${state.status === "success" ? "text-success" : "text-danger"}`}>
+            {state.status === "success" ? <CheckCircle size={16} aria-hidden /> : <AlertCircle size={16} aria-hidden />}
+            {ts(state.messageKey)}
+          </p>
+        )}
+      </div>
 
       <button
         type="submit"
         disabled={pending}
-        className="w-full inline-flex items-center justify-center gap-2 bg-accent text-white font-semibold text-[14px] px-6 py-3.5 rounded-lg transition-all hover:bg-[#4a7de0] disabled:opacity-60 disabled:cursor-not-allowed hover:-translate-y-px"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 text-[15px] font-semibold text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {pending ? (
-          <><Loader2 size={16} className="animate-spin" /> {t("sending")}</>
-        ) : (
-          <><Send size={16} /> {t("submit")}</>
-        )}
+        {pending && <Loader2 size={16} className="animate-spin" aria-hidden />}
+        {pending ? t("sending") : t("submit")}
       </button>
     </form>
   );
